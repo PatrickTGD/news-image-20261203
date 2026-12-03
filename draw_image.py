@@ -145,13 +145,13 @@ def main():
     ty = y + 14
     tag(d, tx, ty, "CRYPTO CRASH")
     ty = headline(d, tx, ty + 30, "Bitcoin crashes to a two-year low", 640, start=40)
-    body(d, tx, ty, "Bitcoin plunged to about $50,860, its lowest since "
-         "August 2024 and its biggest one-day drop since the FTX collapse, "
-         "after U.S. warnings that AI threatens encryption. It bounced back "
-         "to about $54,300 by 11:30 a.m.",
+    body(d, tx, ty, "Bitcoin plunged about 12% to $52,452 at the 4 p.m. "
+         "close, its worst day since February, after U.S. warnings that "
+         "AI threatens encryption. It fell as low as about $50,855, its "
+         "lowest since August 2024.",
          640, 110, start=27)
     vbar_chart(d, x + 700, y + 16, 252, h - 32,
-               [("Dec 2", 58935, GREY), ("Low", 50860, RED), ("11:30 a.m.", 54316, RED)],
+               [("Dec 2", 58935, GREY), ("Low", 50855, RED), ("4 p.m.", 52452, RED)],
                floor=48000, ceil=60000)
 
     # ---- row 2: Hormuz | Ukraine ----
@@ -172,10 +172,10 @@ def main():
     tx = 522 + 20
     ty = y2 + 12
     tag(d, tx, ty, "UKRAINE")
-    ty = headline(d, tx, ty + 30, "Strikes kill 25 across Ukraine", w2 - 40, start=33)
+    ty = headline(d, tx, ty + 30, "Strikes kill 5 across Ukraine", w2 - 40, start=33)
     body(d, tx, ty, "Russian strikes hit a Kyiv shopping center and a Kharkiv "
-         "bus station, and damaged the German embassy in Kyiv. Germany "
-         "summoned Russia's ambassador over the damage.",
+         "bus station, killing five people and damaging the German embassy "
+         "in Kyiv. Germany summoned Russia's ambassador over the damage.",
          w2 - 40, 108, start=26)
 
     # ---- row 3: Epstein bill | Nvidia ----
@@ -195,10 +195,11 @@ def main():
     tx = 522 + 20
     ty = y3 + 12
     tag(d, tx, ty, "TECH")
-    ty = headline(d, tx, ty + 30, "Huang grilled by Senate", w2 - 40, start=33)
-    body(d, tx, ty, "Senators grilled Huang over chips reaching China and his "
-         "link to an alleged Chinese spy. He denied lying, saying he 'did "
-         "not see clearly' Nvidia's place in geopolitics.",
+    ty = headline(d, tx, ty + 30, "Huang admits chip smuggling", w2 - 40, start=33)
+    body(d, tx, ty, "After three hours of bipartisan grilling, Huang admitted "
+         "Nvidia chips are being smuggled into China and denied lying. "
+         "Senators called him a liar and vowed to keep digging — the full "
+         "board may be subpoenaed.",
          w2 - 40, 108, start=26)
 
     # ---- markets strip (text lines with coloured values) ----
@@ -213,20 +214,19 @@ def main():
     panel(d, 24, my, 976, mh)
     tx = 24 + 20
     ty = my + 10
-    tag(d, tx, ty, "MARKETS — WALL STREET SLIDES AT MIDDAY")
+    tag(d, tx, ty, "MARKETS — WALL STREET ENDS MIXED AT THE CLOSE")
     m_f = font(SANS_B, 19)
     segments(d, tx, ty + 32, [
-        ("Dow ", INK), ("-0.6%", RED), ("  ·  ", INK),
-        ("S&P 500 ", INK), ("-0.3%", RED), ("  ·  ", INK),
-        ("Nasdaq ", INK), ("-0.2%", RED), ("  ·  ", INK),
-        ("Nikkei ", INK), ("+1.6%", GREEN), ("  ·  ", INK),
-        ("KOSPI ", INK), ("+2.2%", GREEN),
+        ("Dow ", INK), ("down — 7-day streak ends", RED), ("  ·  ", INK),
+        ("S&P 500 ", INK), ("+0.1%", GREEN), ("  ·  ", INK),
+        ("Nasdaq ", INK), ("+0.3%", GREEN), ("  ·  ", INK),
+        ("Nvidia ", INK), ("-0.8%", RED),
     ], m_f)
     segments(d, tx, ty + 62, [
         ("Salesforce ", INK), ("-10%", RED), ("  ·  ", INK),
-        ("Gold ", INK), ("$3,673", INK), ("  +2.7%", GREEN), ("  ·  ", INK),
-        ("Brent near ", INK), ("$95", INK), ("  ·  ", INK),
-        ("Dollar ", INK), ("105.04", INK),
+        ("Cyber stocks ", INK), ("+13%", GREEN), ("  ·  ", INK),
+        ("Bitcoin ", INK), ("-12%", RED), ("  ·  ", INK),
+        ("Fed hike odds ", INK), ("92%", INK),
     ], m_f)
 
     # ---- footer: also today + sources ----
@@ -235,9 +235,10 @@ def main():
     a_f = font(SANS, 21)
     prefix = "ALSO TODAY:  "
     pw = d.textlength(prefix, font=f_f)
-    items = ("Nepal flood toll 5,366  ·  Google launches Gemini 4 Live  ·  "
-             "Nobel Peace Prize chair removed  ·  Migrant boat sinks off "
-             "Mauritania, 100+ feared dead")
+    items = ("500 U.S. troops may go to Gaza in 60 days  ·  "
+             "Venezuela's González returns from exile  ·  "
+             "Nepal flood toll 5,366  ·  "
+             "Mauritania boat sinks, 100+ feared dead")
     lines = wrap(d, items, a_f, 976 - pw)
     y = fy
     d.text((24, y), prefix, font=f_f, fill=RED)
