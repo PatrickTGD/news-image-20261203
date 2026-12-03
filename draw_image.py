@@ -145,12 +145,13 @@ def main():
     ty = y + 14
     tag(d, tx, ty, "CRYPTO CRASH")
     ty = headline(d, tx, ty + 30, "Bitcoin crashes to a two-year low", 640, start=40)
-    body(d, tx, ty, "Bitcoin fell 13% to about $51,400 on Thursday, its lowest "
-         "since August 2024, after U.S. warnings that AI threatens "
-         "encryption. Nearly 220,000 traders were liquidated.",
+    body(d, tx, ty, "Bitcoin plunged to about $50,860, its lowest since "
+         "August 2024 and its biggest one-day drop since the FTX collapse, "
+         "after U.S. warnings that AI threatens encryption. It bounced back "
+         "to about $54,300 by 11:30 a.m.",
          640, 110, start=27)
     vbar_chart(d, x + 700, y + 16, 252, h - 32,
-               [("Dec 2", 58935, GREY), ("Low", 50862, RED), ("9 a.m.", 52457, RED)],
+               [("Dec 2", 58935, GREY), ("Low", 50860, RED), ("11:30 a.m.", 54316, RED)],
                floor=48000, ceil=60000)
 
     # ---- row 2: Hormuz | Ukraine ----
@@ -173,8 +174,8 @@ def main():
     tag(d, tx, ty, "UKRAINE")
     ty = headline(d, tx, ty + 30, "Strikes kill 25 across Ukraine", w2 - 40, start=33)
     body(d, tx, ty, "Russian strikes hit a Kyiv shopping center and a Kharkiv "
-         "bus station, and damaged the German embassy in Kyiv. The U.S. "
-         "warns the war could spread.",
+         "bus station, and damaged the German embassy in Kyiv. Germany "
+         "summoned Russia's ambassador over the damage.",
          w2 - 40, 108, start=26)
 
     # ---- row 3: Epstein bill | Nvidia ----
@@ -194,10 +195,10 @@ def main():
     tx = 522 + 20
     ty = y3 + 12
     tag(d, tx, ty, "TECH")
-    ty = headline(d, tx, ty + 30, "Huang faces Senate on chips", w2 - 40, start=33)
-    body(d, tx, ty, "Nvidia chief Jensen Huang testifies at 10 a.m. on chips "
-         "reaching China, after a 12-hour grilling behind closed doors. "
-         "Nvidia fell 3.2% to $151.72.",
+    ty = headline(d, tx, ty + 30, "Huang grilled by Senate", w2 - 40, start=33)
+    body(d, tx, ty, "Senators grilled Huang over chips reaching China and his "
+         "link to an alleged Chinese spy. He denied lying, saying he 'did "
+         "not see clearly' Nvidia's place in geopolitics.",
          w2 - 40, 108, start=26)
 
     # ---- markets strip (text lines with coloured values) ----
@@ -212,19 +213,20 @@ def main():
     panel(d, 24, my, 976, mh)
     tx = 24 + 20
     ty = my + 10
-    tag(d, tx, ty, "MARKETS — ASIA'S RALLY RUNS TO A SIXTH DAY")
+    tag(d, tx, ty, "MARKETS — WALL STREET SLIDES AT MIDDAY")
     m_f = font(SANS_B, 19)
     segments(d, tx, ty + 32, [
+        ("Dow ", INK), ("-0.6%", RED), ("  ·  ", INK),
+        ("S&P 500 ", INK), ("-0.3%", RED), ("  ·  ", INK),
+        ("Nasdaq ", INK), ("-0.2%", RED), ("  ·  ", INK),
         ("Nikkei ", INK), ("+1.6%", GREEN), ("  ·  ", INK),
-        ("KOSPI ", INK), ("+2.2%", GREEN), ("  ·  ", INK),
-        ("Hang Seng ", INK), ("-0.6%", RED), ("  ·  ", INK),
-        ("CSI 300 ", INK), ("-0.6%", RED), ("  ·  ", INK),
-        ("S&P fut. ", INK), ("-0.7%", RED),
+        ("KOSPI ", INK), ("+2.2%", GREEN),
     ], m_f)
     segments(d, tx, ty + 62, [
+        ("Salesforce ", INK), ("-10%", RED), ("  ·  ", INK),
         ("Gold ", INK), ("$3,673", INK), ("  +2.7%", GREEN), ("  ·  ", INK),
-        ("Brent crude near ", INK), ("$95", INK), ("  ·  ", INK),
-        ("Dollar index ", INK), ("105.04", INK), (", a 9-month high", INK),
+        ("Brent near ", INK), ("$95", INK), ("  ·  ", INK),
+        ("Dollar ", INK), ("105.04", INK),
     ], m_f)
 
     # ---- footer: also today + sources ----
@@ -233,8 +235,9 @@ def main():
     a_f = font(SANS, 21)
     prefix = "ALSO TODAY:  "
     pw = d.textlength(prefix, font=f_f)
-    items = ("Nepal flood toll rises to 5,366  ·  Google launches Gemini 4 Live  ·  "
-             "Nobel Peace Prize chair removed  ·  Eisenkot gains on Netanyahu")
+    items = ("Nepal flood toll 5,366  ·  Google launches Gemini 4 Live  ·  "
+             "Nobel Peace Prize chair removed  ·  Migrant boat sinks off "
+             "Mauritania, 100+ feared dead")
     lines = wrap(d, items, a_f, 976 - pw)
     y = fy
     d.text((24, y), prefix, font=f_f, fill=RED)
@@ -244,7 +247,7 @@ def main():
         d.text((24, y), extra, font=a_f, fill=INK)
         y += 25
     s_f = font(SANS, 17)
-    d.text((24, y + 2), "Sources: Reuters, AP, WSJ, CoinDesk, CNBC, BBC  —  Thursday, December 3, 2026",
+    d.text((24, y + 2), "Sources: Reuters, AP, WSJ, CoinDesk, CNBC, BBC, USA TODAY  —  Thursday, December 3, 2026",
            font=s_f, fill=GREY)
 
     img.save(OUT, format="PNG", optimize=True)
